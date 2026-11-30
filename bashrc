@@ -53,6 +53,11 @@ alias nsum='awk "{ sum += \$1 } END { print sum }"'
 alias stayup="systemd-inhibit --what=sleep:handle-lid-switch sleep 1d"
 alias json2csv="jq -r '(map(keys) | add | unique) as \$cols | map(. as \$row | \$cols | map(\$row[.])) as \$rows | \$cols, \$rows[] | @csv'"
 
+tmuxa() {
+  sess=${1:-main}
+  tmux new-session -t $sess \; set-option destroy-unattached on
+}
+
 livegrep() {
   rg --line-number --no-heading --color=always "$@" \
     | fzf --ansi \
